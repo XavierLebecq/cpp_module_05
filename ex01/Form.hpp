@@ -6,14 +6,15 @@
 /*   By: xlebecq <xlebecq@student.42.fr>            +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/02/15 15:44:28 by xlebecq           #+#    #+#             */
-/*   Updated: 2026/02/15 17:29:01 by xlebecq          ###   ########.fr       */
+/*   Updated: 2026/02/15 22:29:17 by xlebecq          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
 #ifndef FORM_HPP
 # define FORM_HPP
 
-# include <string>
+#include <string>
+#include <exception> 
 
 class Form
 {
@@ -30,17 +31,20 @@ class Form
 		Form &operator=(Form const &copy);
 		~Form();
 
-		class GradeTooLowException
+		class GradeTooLowException : public std::exception
 		{
 			public:
 				const char*	what() const throw();
 		};
-		class GradeTooHighException
+		class GradeTooHighException : public std::exception
 		{
 			public:
 				const char*	what() const throw();
 		};
-
+		std::string const	&getName() const;
+		bool				isSigned() const;
+		int					getSignGrade() const;
+		int					getExecGrade() const;	
 };
 
 #endif
