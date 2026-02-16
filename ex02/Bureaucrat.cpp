@@ -6,12 +6,12 @@
 /*   By: xlebecq <xlebecq@student.42.fr>            +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/02/14 22:45:31 by xlebecq           #+#    #+#             */
-/*   Updated: 2026/02/16 16:24:00 by xlebecq          ###   ########.fr       */
+/*   Updated: 2026/02/16 18:06:35 by xlebecq          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
 #include "Bureaucrat.hpp"
-#include "Form.hpp"
+#include "AForm.hpp"
 #include <iostream>
 
 Bureaucrat::Bureaucrat()
@@ -90,7 +90,7 @@ void	Bureaucrat::decrementGrade()
 			<< "." << std::endl;
 }
 
-void	Bureaucrat::signForm(Form &f)
+void	Bureaucrat::signForm(AForm &f)
 {
 	try
 	{

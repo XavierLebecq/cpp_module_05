@@ -6,7 +6,7 @@
 /*   By: xlebecq <xlebecq@student.42.fr>            +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/02/14 22:43:36 by xlebecq           #+#    #+#             */
-/*   Updated: 2026/02/16 16:23:18 by xlebecq          ###   ########.fr       */
+/*   Updated: 2026/02/16 18:06:20 by xlebecq          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -17,7 +17,7 @@
 #include <exception>
 #include <ostream>
 
-class Form;
+class AForm;
 class Bureaucrat
 {
 	private:
@@ -46,7 +46,7 @@ class Bureaucrat
 				public:
 					const char	*what() const throw();
 		};
-		void	signForm(Form &f);
+		void	signForm(AForm &f);
 };
 std::ostream& operator<<(std::ostream &os, const Bureaucrat &b);
 #endif
