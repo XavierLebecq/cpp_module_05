@@ -1,93 +1,93 @@
 /* ************************************************************************** */
 /*                                                                            */
 /*                                                        :::      ::::::::   */
-/*   Form.cpp                                           :+:      :+:    :+:   */
+/*   AForm.cpp                                          :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
 /*   By: xlebecq <xlebecq@student.42.fr>            +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/02/15 21:03:10 by xlebecq           #+#    #+#             */
-/*   Updated: 2026/02/16 16:41:11 by xlebecq          ###   ########.fr       */
+/*   Updated: 2026/02/16 18:03:18 by xlebecq          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
-#include "Form.hpp"
+#include "AForm.hpp"
 #include "Bureaucrat.hpp"
 #include <iostream>
 
-Form::Form(std::string const &name, int signGrade, int execGrade)
+AForm::AForm(std::string const &name, int signGrade, int execGrade)
 : _name(name), _isSigned(false), _signGrade(signGrade), _execGrade(execGrade)
 {
 	if (_signGrade < 1 || _execGrade < 1)
 		throw GradeTooHighException();
 	if (_signGrade > 150 || _execGrade > 150)
 		throw GradeTooLowException();
-	std::cout << "Form constructor called" << std::endl;
+	std::cout << "AForm constructor called" << std::endl;
 }
 
-Form::Form(Form const &copy)
+AForm::AForm(AForm const &copy)
 : _name(copy._name), _isSigned(copy._isSigned), _signGrade(copy._signGrade),
 _execGrade(copy._execGrade)
 {
-	std::cout << "Form copy constructor called." << std::endl;
+	std::cout << "AForm copy constructor called." << std::endl;
 }
 
-Form&	Form::operator=(Form const &copy)
+AForm&	AForm::operator=(AForm const &copy)
 {
 	if (this != &copy)
 	{
 		_isSigned = copy._isSigned;
 	}
-	std::cout << "Form operator assignment called." << std::endl;
+	std::cout << "AForm operator assignment called." << std::endl;
 	return *this;
 }
 
-Form::~Form() 
+AForm::~AForm() 
 {
-	std::cout << "Form destructor called." << std::endl;
+	std::cout << "AForm destructor called." << std::endl;
 }
 
-const std::string&	Form::getName() const
+const std::string&	AForm::getName() const
 {
 	return _name;
 }
 
-bool	Form::isSigned() const
+bool	AForm::isSigned() const
 {
 	return _isSigned;
 }
 
-int	Form::getSignGrade() const
+int	AForm::getSignGrade() const
 {
 	return _signGrade;
 }
 
-int	Form::getExecGrade() const
+int	AForm::getExecGrade() const
 {
 	return _execGrade;
 }
 
-const char	*Form::GradeTooLowException::what() const throw()
+const char	*AForm::GradeTooLowException::what() const throw()
 {
 	return "Grade too low.";
 }
 
-const char	*Form::GradeTooHighException::what() const throw()
+const char	*AForm::GradeTooHighException::what() const throw()
 {
 	return "Grade too high.";
 }
 
-const char *Form::AlreadySignedException::what() const throw()
+const char *AForm::AlreadySignedException::what() const throw()
 {
 	return "form is already signed";
 }
-std::ostream&	operator<<(std::ostream &os, Form const &f)
+std::ostream&	operator<<(std::ostream &os, AForm const &f)
 {
-	os << "Form " << f.getName() << " is " << (f.isSigned() ? "signed" : "not signed")
+	os << "AForm " << f.getName() << " is " << (f.isSigned() ? "signed" : "not signed")
 	<< ", SignGrade : " << f.getSignGrade() << ", ExecGrade: " << f.getExecGrade();
 	return (os);
 }
 
-void	Form::beSigned(Bureaucrat const &b)
+void	AForm::beSigned(Bureaucrat const &b)
 {
 	if (_isSigned)
 		throw AlreadySignedException();
