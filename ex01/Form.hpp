@@ -6,7 +6,7 @@
 /*   By: xlebecq <xlebecq@student.42.fr>            +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/02/15 15:44:28 by xlebecq           #+#    #+#             */
-/*   Updated: 2026/02/15 22:29:17 by xlebecq          ###   ########.fr       */
+/*   Updated: 2026/02/16 16:37:48 by xlebecq          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -15,6 +15,8 @@
 
 #include <string>
 #include <exception> 
+
+class Bureaucrat;
 
 class Form
 {
@@ -41,10 +43,17 @@ class Form
 			public:
 				const char*	what() const throw();
 		};
+		class AlreadySignedException : public std::exception
+		{
+			public:
+				const char* what() const throw();
+		};
 		std::string const	&getName() const;
 		bool				isSigned() const;
 		int					getSignGrade() const;
-		int					getExecGrade() const;	
-};
+		int					getExecGrade() const;
 
+		void				beSigned(Bureaucrat	const &b);
+};
+std::ostream&	operator<<(std::ostream &os, Form const &f);
 #endif

@@ -6,7 +6,7 @@
 /*   By: xlebecq <xlebecq@student.42.fr>            +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/02/14 22:43:36 by xlebecq           #+#    #+#             */
-/*   Updated: 2026/02/15 14:34:18 by xlebecq          ###   ########.fr       */
+/*   Updated: 2026/02/16 16:23:18 by xlebecq          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -17,6 +17,7 @@
 #include <exception>
 #include <ostream>
 
+class Form;
 class Bureaucrat
 {
 	private:
@@ -27,6 +28,7 @@ class Bureaucrat
 		Bureaucrat(std::string const &name, int grade);
 		Bureaucrat(Bureaucrat const &copy);
 		Bureaucrat &operator=(Bureaucrat const &copy);
+		~Bureaucrat();
 
 		const std::string&	getName() const;
 		int					getGrade() const;
@@ -44,6 +46,7 @@ class Bureaucrat
 				public:
 					const char	*what() const throw();
 		};
+		void	signForm(Form &f);
 };
 std::ostream& operator<<(std::ostream &os, const Bureaucrat &b);
 #endif

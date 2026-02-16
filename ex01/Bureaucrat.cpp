@@ -6,11 +6,12 @@
 /*   By: xlebecq <xlebecq@student.42.fr>            +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/02/14 22:45:31 by xlebecq           #+#    #+#             */
-/*   Updated: 2026/02/15 14:24:32 by xlebecq          ###   ########.fr       */
+/*   Updated: 2026/02/16 16:24:00 by xlebecq          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
 #include "Bureaucrat.hpp"
+#include "Form.hpp"
 #include <iostream>
 
 Bureaucrat::Bureaucrat()
@@ -44,6 +45,11 @@ Bureaucrat	&Bureaucrat::operator=(Bureaucrat const &copy)
 		std::cout << "Bureaucrat assignment operator called." << std::endl;
 	}
 	return (*this);
+}
+
+Bureaucrat::~Bureaucrat()
+{
+	std::cout << "Bureaucrat destructor called." << std::endl;
 }
 
 const char	*Bureaucrat::GradeTooLowException::what() const throw()
@@ -82,6 +88,20 @@ void	Bureaucrat::decrementGrade()
 	_grade++;
 	std::cout << "Bureaucrat " << _name << " is decremented to " << _grade
 			<< "." << std::endl;
+}
+
+void	Bureaucrat::signForm(Form &f)
+{
+	try
+	{
+		f.beSigned(*this);
+		std::cout << _name << " signed " << f.getName() << std::endl;
+	}
+	catch (std::exception &e)
+	{
+		std::cout << _name << " couldn't sign " << f.getName() << " because "
+		<< e.what() << "." << std::endl;
+	}
 }
 
 std::ostream&	operator<<(std::ostream &os, const Bureaucrat &b)
