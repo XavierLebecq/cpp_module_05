@@ -6,12 +6,12 @@
 /*   By: xlebecq <xlebecq@student.42.fr>            +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/02/14 22:42:08 by xlebecq           #+#    #+#             */
-/*   Updated: 2026/02/16 17:03:29 by xlebecq          ###   ########.fr       */
+/*   Updated: 2026/02/16 18:05:22 by xlebecq          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
 #include "Bureaucrat.hpp"
-#include "Form.hpp"
+#include "AForm.hpp"
 #include <iostream>
 
 int	main()
@@ -50,7 +50,7 @@ int	main()
 	try
 	{
 		Bureaucrat albert("Albert", 5);
-		Form contract("Contract", 4, 1);
+		AForm contract("Contract", 4, 1);
 		std::cout << contract << std::endl;
 		albert.signForm(contract);
 		std::cout << contract << std::endl;
@@ -62,15 +62,15 @@ int	main()
 	try
 	{
 		Bureaucrat gilbert("Gilbert", 3);
-		Form impots("Impots", 6, 1);
+		AForm impots("Impots", 6, 1);
 		std::cout << impots << std::endl;
 		gilbert.signForm(impots);
 		std::cout << impots << std::endl;
-		Form equal("Equal", 2, 5);
+		AForm equal("Equal", 2, 5);
 		std::cout << equal << std::endl;
 		equal = impots;
 		std::cout << equal << std::endl;
-		Form copy(impots);
+		AForm copy(impots);
 		std::cout << copy << std::endl;
 		gilbert.signForm(impots);
 	}
@@ -80,7 +80,7 @@ int	main()
 	}
 	try
 	{
-		Form urssaf("Urssaf", 0, 1);
+		AForm urssaf("Urssaf", 0, 1);
 	}
 	catch (const std::exception &e)
 	{
@@ -88,7 +88,7 @@ int	main()
 	}
 	try
 	{
-		Form Are("Are", 151, 1);
+		AForm Are("Are", 151, 1);
 	}
 	catch (const std::exception &e)
 	{
