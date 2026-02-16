@@ -1,24 +1,24 @@
 /* ************************************************************************** */
 /*                                                                            */
 /*                                                        :::      ::::::::   */
-/*   Form.hpp                                           :+:      :+:    :+:   */
+/*   AForm.hpp                                          :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
 /*   By: xlebecq <xlebecq@student.42.fr>            +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/02/15 15:44:28 by xlebecq           #+#    #+#             */
-/*   Updated: 2026/02/16 16:37:48 by xlebecq          ###   ########.fr       */
+/*   Updated: 2026/02/16 17:59:26 by xlebecq          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
-#ifndef FORM_HPP
-# define FORM_HPP
+#ifndef AFORM_HPP
+# define AFORM_HPP
 
 #include <string>
 #include <exception> 
 
 class Bureaucrat;
 
-class Form
+class AForm
 {
 	private:
 		std::string	const	_name;
@@ -27,11 +27,11 @@ class Form
 		int	const			_execGrade;
 
 	public:
-		Form(std::string const &name, int signGrade,
+		AForm(std::string const &name, int signGrade,
 			int execGrade);
-		Form(Form const &copy);
-		Form &operator=(Form const &copy);
-		~Form();
+		AForm(AForm const &copy);
+		AForm &operator=(AForm const &copy);
+		~AForm();
 
 		class GradeTooLowException : public std::exception
 		{
@@ -55,5 +55,5 @@ class Form
 
 		void				beSigned(Bureaucrat	const &b);
 };
-std::ostream&	operator<<(std::ostream &os, Form const &f);
+std::ostream&	operator<<(std::ostream &os, AForm const &f);
 #endif
