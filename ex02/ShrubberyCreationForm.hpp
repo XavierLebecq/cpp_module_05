@@ -22,4 +22,15 @@ class ShrubberyCreationForm : Public AForm
 		std::string	_target;
 	public:
 		ShrubberyCreationForm();
+		ShrubberyCreationForm(std::string const &target);
+		ShrybberyCreationForm(ShrubberyCreationForm const &copy);
+		ShrubberyCreationForm &operator=(ShrubberyCreationForm const &copy);
+		~ShrubberyCreationForm();
+
+		std::string const	&getTarget() const;
+
+		void	execute(Bureaucrat const &executor) const;
+};
+
+#endif
 
