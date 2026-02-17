@@ -6,13 +6,14 @@
 /*   By: xlebecq <xlebecq@student.42.fr>            +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/02/16 21:09:28 by xlebecq           #+#    #+#             */
-/*   Updated: 2026/02/17 16:30:48 by xlebecq          ###   ########.fr       */
+/*   Updated: 2026/02/17 21:42:08 by xlebecq          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
 #include "ShrubberyCreationForm.hpp"
 #include <string>
 #include <fstream>
+#include <iostream>
 
 ShrubberyCreationForm::ShrubberyCreationForm()
 	: AForm("ShrubberryCreationForm", 145, 137), _target("Unknown")
@@ -47,29 +48,4 @@ ShrubberyCreationForm&	ShrubberyCreationForm::operator=
 ShrubberyCreationForm::~ShrubberyCreationForm()
 {
 	std::cout << "ShrubberyCreationForm destructor called." << std::endl;
-}
-
-std::string const	&ShruberryCreationForm::getTarget() const
-{
-	return _target;
-}
-
-void	ShrubberyCreationForm::execute(Bureaucrat const	&executor) const
-{
-	if (!this->isSigned())
-		throw AForm::IsNotSignedException();
-
-	if (executor.getGrade() > this->getExecGrade())
-		throw AForm::GradeTooLowException();
-
-	std::ofstream ofs((_target + "_shrubbery").c_str());
-	if (!ofs)
-		throw std::runtime_error("Error opening target file.");
-	ofs <<
-
-	"	*****"
-	"  **   **"
-	"	** **"
-	"     |"
-	"    /|\";
 }

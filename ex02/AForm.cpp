@@ -6,7 +6,7 @@
 /*   By: xlebecq <xlebecq@student.42.fr>            +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/02/15 21:03:10 by xlebecq           #+#    #+#             */
-/*   Updated: 2026/02/16 18:03:18 by xlebecq          ###   ########.fr       */
+/*   Updated: 2026/02/17 22:03:32 by xlebecq          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -80,11 +80,10 @@ const char *AForm::AlreadySignedException::what() const throw()
 {
 	return "form is already signed";
 }
-std::ostream&	operator<<(std::ostream &os, AForm const &f)
+
+const char	*AForm::NotSignedException::what() const throw()
 {
-	os << "AForm " << f.getName() << " is " << (f.isSigned() ? "signed" : "not signed")
-	<< ", SignGrade : " << f.getSignGrade() << ", ExecGrade: " << f.getExecGrade();
-	return (os);
+	return "Form is not signed.";
 }
 
 void	AForm::beSigned(Bureaucrat const &b)
@@ -95,3 +94,19 @@ void	AForm::beSigned(Bureaucrat const &b)
 		throw GradeTooLowException();
 	_isSigned = true;
 }
+
+void	AForm::execute(Bureaucrat const &executor) const
+{
+	if (!_isSigned)
+		throw NotSignedException();
+	if (executor.getGrade() > _execGrade)
+		throw GradeTooLowException();
+}
+
+std::ostream&	operator<<(std::ostream &os, AForm const &f)
+{
+	os << "AForm " << f.getName() << " is " << (f.isSigned() ? "signed" : "not signed")
+	<< ", SignGrade : " << f.getSignGrade() << ", ExecGrade: " << f.getExecGrade();
+	return (os);
+}
+

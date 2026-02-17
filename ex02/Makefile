@@ -6,7 +6,7 @@
 #    By: xlebecq <xlebecq@student.42.fr>            +#+  +:+       +#+         #
 #                                                 +#+#+#+#+#+   +#+            #
 #    Created: 2026/02/14 22:25:11 by xlebecq           #+#    #+#              #
-#    Updated: 2026/02/16 18:06:51 by xlebecq          ###   ########.fr        #
+#    Updated: 2026/02/17 16:46:13 by xlebecq          ###   ########.fr        #
 #                                                                              #
 # **************************************************************************** #
 
@@ -15,7 +15,8 @@ CXX			= c++
 CXXFLAGS	= -Wall -Wextra -Werror -std=c++98
 SRC			= main.cpp \
 			  Bureaucrat.cpp \
-			  AForm.cpp
+			  AForm.cpp \
+			  ShrubberyCreationForm.cpp
 OBJ			= $(SRC:.cpp=.o)
 
 all: $(NAME)
