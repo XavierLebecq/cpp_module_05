@@ -6,12 +6,13 @@
 /*   By: xlebecq <xlebecq@student.42.fr>            +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/02/16 21:09:28 by xlebecq           #+#    #+#             */
-/*   Updated: 2026/02/16 23:16:56 by xlebecq          ###   ########.fr       */
+/*   Updated: 2026/02/17 16:30:48 by xlebecq          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
 #include "ShrubberyCreationForm.hpp"
 #include <string>
+#include <fstream>
 
 ShrubberyCreationForm::ShrubberyCreationForm()
 	: AForm("ShrubberryCreationForm", 145, 137), _target("Unknown")
@@ -53,3 +54,22 @@ std::string const	&ShruberryCreationForm::getTarget() const
 	return _target;
 }
 
+void	ShrubberyCreationForm::execute(Bureaucrat const	&executor) const
+{
+	if (!this->isSigned())
+		throw AForm::IsNotSignedException();
+
+	if (executor.getGrade() > this->getExecGrade())
+		throw AForm::GradeTooLowException();
+
+	std::ofstream ofs((_target + "_shrubbery").c_str());
+	if (!ofs)
+		throw std::runtime_error("Error opening target file.");
+	ofs <<
+
+	"	*****"
+	"  **   **"
+	"	** **"
+	"     |"
+	"    /|\";
+}
