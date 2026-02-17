@@ -6,7 +6,7 @@
 /*   By: xlebecq <xlebecq@student.42.fr>            +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/02/16 18:09:21 by xlebecq           #+#    #+#             */
-/*   Updated: 2026/02/17 22:26:43 by xlebecq          ###   ########.fr       */
+/*   Updated: 2026/02/17 23:35:27 by xlebecq          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -15,7 +15,7 @@
 
 #include "AForm.hpp"
 #include <string>
-#include "Bureaucrat.hpp"
+#include <exception>
 
 class ShrubberyCreationForm : public AForm
 {
@@ -23,7 +23,7 @@ class ShrubberyCreationForm : public AForm
 		std::string	_target;
 
 	protected:
-		void	executeAction() const;
+		virtual void	executeAction() const;
 	public:
 		ShrubberyCreationForm();
 		ShrubberyCreationForm(std::string const &target);
@@ -33,9 +33,9 @@ class ShrubberyCreationForm : public AForm
 
 	class ofstreamErrorException : public std::exception
 	{
-		public :
+		public:
 			const char *what() const throw();
-	}
+	};
 };
 #endif
 

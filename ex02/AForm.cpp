@@ -6,7 +6,7 @@
 /*   By: xlebecq <xlebecq@student.42.fr>            +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/02/15 21:03:10 by xlebecq           #+#    #+#             */
-/*   Updated: 2026/02/17 22:03:32 by xlebecq          ###   ########.fr       */
+/*   Updated: 2026/02/17 23:58:48 by xlebecq          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -21,7 +21,7 @@ AForm::AForm(std::string const &name, int signGrade, int execGrade)
 		throw GradeTooHighException();
 	if (_signGrade > 150 || _execGrade > 150)
 		throw GradeTooLowException();
-	std::cout << "AForm constructor called" << std::endl;
+	std::cout << "AForm constructor called." << std::endl;
 }
 
 AForm::AForm(AForm const &copy)
@@ -78,7 +78,7 @@ const char	*AForm::GradeTooHighException::what() const throw()
 
 const char *AForm::AlreadySignedException::what() const throw()
 {
-	return "form is already signed";
+	return "form is already signed.";
 }
 
 const char	*AForm::NotSignedException::what() const throw()
@@ -101,6 +101,7 @@ void	AForm::execute(Bureaucrat const &executor) const
 		throw NotSignedException();
 	if (executor.getGrade() > _execGrade)
 		throw GradeTooLowException();
+	executeAction();
 }
 
 std::ostream&	operator<<(std::ostream &os, AForm const &f)

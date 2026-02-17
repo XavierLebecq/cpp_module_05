@@ -6,7 +6,7 @@
 /*   By: xlebecq <xlebecq@student.42.fr>            +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/02/14 22:45:31 by xlebecq           #+#    #+#             */
-/*   Updated: 2026/02/16 18:06:35 by xlebecq          ###   ########.fr       */
+/*   Updated: 2026/02/17 23:59:47 by xlebecq          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -95,12 +95,28 @@ void	Bureaucrat::signForm(AForm &f)
 	try
 	{
 		f.beSigned(*this);
-		std::cout << _name << " signed " << f.getName() << std::endl;
+		std::cout << _name << " signed " << f.getName() << "."
+			<< std::endl;
 	}
-	catch (std::exception &e)
+	catch (const std::exception &e)
 	{
 		std::cout << _name << " couldn't sign " << f.getName() << " because "
-		<< e.what() << "." << std::endl;
+		<< e.what() << std::endl;
+	}
+}
+
+void	Bureaucrat::executeForm(AForm const &form) const
+{
+	try
+	{
+		form.execute(*this);
+		std::cout << _name << " executed " << form.getName() << "."
+			<< std::endl;
+	}
+	catch (const std::exception &e)
+	{
+		std::cout << _name << " couldn't execute " << form.getName()
+			<< " because " << e.what() << std::endl;
 	}
 }
 

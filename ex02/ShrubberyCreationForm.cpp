@@ -6,7 +6,7 @@
 /*   By: xlebecq <xlebecq@student.42.fr>            +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/02/16 21:09:28 by xlebecq           #+#    #+#             */
-/*   Updated: 2026/02/17 22:29:10 by xlebecq          ###   ########.fr       */
+/*   Updated: 2026/02/17 23:35:09 by xlebecq          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -18,7 +18,7 @@
 ShrubberyCreationForm::ShrubberyCreationForm()
 	: AForm("ShrubberyCreationForm", 145, 137), _target("Unknown")
 {
-	std::cout << "ShruberyCreationForm default constructor called."
+	std::cout << "ShrubberyCreationForm default constructor called."
 		<< std::endl;
 }
 
@@ -62,15 +62,15 @@ void	ShrubberyCreationForm::executeAction() const
 		throw ofstreamErrorException();
 
 	filedescriptor <<
-	"       **\n"
-	"      ****\n"
-	"    ********\n"
-    "   **********\n"
-	"   **********\n"
-	"    ********\n"
-	"      ****\n"
+	"      ***\n"
+	"     *****\n"
+	"    *******\n"
+    "   *********\n"
+	"   *********\n"
+	"    *******\n"
+	"     *****\n"
 	"      |||\n"
 	"      |||\n"
 	"      / \\\n"
-	"      ----\n";
+	"      ---\n";
 }

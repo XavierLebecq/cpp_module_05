@@ -6,7 +6,7 @@
 /*   By: xlebecq <xlebecq@student.42.fr>            +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/02/14 22:43:36 by xlebecq           #+#    #+#             */
-/*   Updated: 2026/02/16 18:06:20 by xlebecq          ###   ########.fr       */
+/*   Updated: 2026/02/17 23:09:12 by xlebecq          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -47,6 +47,7 @@ class Bureaucrat
 					const char	*what() const throw();
 		};
 		void	signForm(AForm &f);
+		void	executeForm(AForm const &form) const;
 };
 std::ostream& operator<<(std::ostream &os, const Bureaucrat &b);
 #endif

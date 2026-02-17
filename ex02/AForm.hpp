@@ -6,7 +6,7 @@
 /*   By: xlebecq <xlebecq@student.42.fr>            +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/02/15 15:44:28 by xlebecq           #+#    #+#             */
-/*   Updated: 2026/02/17 22:10:12 by xlebecq          ###   ########.fr       */
+/*   Updated: 2026/02/17 22:58:11 by xlebecq          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -28,7 +28,7 @@ class AForm
 		int	const			_execGrade;
 
 	protected:
-		virtual void		process() const = 0;
+		virtual void		executeAction() const = 0;
 	
 	public:
 		AForm(std::string const &name, int signGrade,

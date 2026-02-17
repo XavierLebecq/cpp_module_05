@@ -6,7 +6,7 @@
 /*   By: xlebecq <xlebecq@student.42.fr>            +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/02/14 22:42:08 by xlebecq           #+#    #+#             */
-/*   Updated: 2026/02/17 17:08:13 by xlebecq          ###   ########.fr       */
+/*   Updated: 2026/02/17 23:36:44 by xlebecq          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -21,8 +21,10 @@ int	main()
 	{
 		ShrubberyCreationForm lemontree("Lemontree");
 		Bureaucrat arthur("Arthur", 1);
+		arthur.executeForm(lemontree);
 		arthur.signForm(lemontree);
-		lemontree.ShrubberyCreationForm::execute(arthur);
+		arthur.signForm(lemontree);
+		arthur.executeForm(lemontree);
 	}
 	catch (const std::exception &e)
 	{
@@ -33,7 +35,7 @@ int	main()
 		ShrubberyCreationForm appletree("appletree");
 		Bureaucrat gerard("Gerard", 150);
 		gerard.signForm(appletree);
-		appletree.ShrubberyCreationForm::execute(gerard);
+		gerard.executeForm(appletree);
 	}
 	catch (const std::exception &e)
 	{
