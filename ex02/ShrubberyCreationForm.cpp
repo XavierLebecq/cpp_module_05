@@ -6,7 +6,7 @@
 /*   By: xlebecq <xlebecq@student.42.fr>            +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/02/16 21:09:28 by xlebecq           #+#    #+#             */
-/*   Updated: 2026/02/17 21:42:08 by xlebecq          ###   ########.fr       */
+/*   Updated: 2026/02/17 22:29:10 by xlebecq          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -16,9 +16,9 @@
 #include <iostream>
 
 ShrubberyCreationForm::ShrubberyCreationForm()
-	: AForm("ShrubberryCreationForm", 145, 137), _target("Unknown")
+	: AForm("ShrubberyCreationForm", 145, 137), _target("Unknown")
 {
-	std::cout << "ShruberryCreationForm default constructor called."
+	std::cout << "ShruberyCreationForm default constructor called."
 		<< std::endl;
 }
 
@@ -48,4 +48,29 @@ ShrubberyCreationForm&	ShrubberyCreationForm::operator=
 ShrubberyCreationForm::~ShrubberyCreationForm()
 {
 	std::cout << "ShrubberyCreationForm destructor called." << std::endl;
+}
+
+const char *ShrubberyCreationForm::ofstreamErrorException::what() const throw()
+{
+	return "Error: ofstream couldn't open output file.";
+}
+
+void	ShrubberyCreationForm::executeAction() const
+{
+	std::ofstream filedescriptor((_target + "_shrubbery").c_str());
+	if (!filedescriptor)
+		throw ofstreamErrorException();
+
+	filedescriptor <<
+	"       **\n"
+	"      ****\n"
+	"    ********\n"
+    "   **********\n"
+	"   **********\n"
+	"    ********\n"
+	"      ****\n"
+	"      |||\n"
+	"      |||\n"
+	"      / \\\n"
+	"      ----\n";
 }

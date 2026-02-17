@@ -6,7 +6,7 @@
 /*   By: xlebecq <xlebecq@student.42.fr>            +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/02/15 15:44:28 by xlebecq           #+#    #+#             */
-/*   Updated: 2026/02/17 21:58:29 by xlebecq          ###   ########.fr       */
+/*   Updated: 2026/02/17 22:10:12 by xlebecq          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -27,6 +27,9 @@ class AForm
 		int const			_signGrade;
 		int	const			_execGrade;
 
+	protected:
+		virtual void		process() const = 0;
+	
 	public:
 		AForm(std::string const &name, int signGrade,
 			int execGrade);
@@ -61,11 +64,7 @@ class AForm
 		int					getExecGrade() const;
 
 		void				beSigned(Bureaucrat	const &b);
-
 		void				execute(Bureaucrat const &executor) const;
-
-	protected:
-		virtual void		process() const = 0;
 };
 std::ostream&	operator<<(std::ostream &os, AForm const &f);
 #endif
