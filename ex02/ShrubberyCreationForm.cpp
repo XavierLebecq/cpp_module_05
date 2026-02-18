@@ -6,7 +6,7 @@
 /*   By: xlebecq <xlebecq@student.42.fr>            +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/02/16 21:09:28 by xlebecq           #+#    #+#             */
-/*   Updated: 2026/02/18 20:08:49 by xlebecq          ###   ########.fr       */
+/*   Updated: 2026/02/18 22:12:09 by xlebecq          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -22,7 +22,7 @@ ShrubberyCreationForm::ShrubberyCreationForm()
 		<< std::endl;
 }
 
-ShrubberyCreationForm::ShrubberyCreationForm(std::string const &target)
+ShrubberyCreationForm::ShrubberyCreationForm(std::string target)
 	: AForm("ShrubberyCreationForm", 145, 137), _target(target)
 {
 		std::cout << "ShrubberyCreationForm constructor called." << std::endl;

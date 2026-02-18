@@ -6,7 +6,7 @@
 /*   By: xlebecq <xlebecq@student.42.fr>            +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/02/18 11:09:30 by xlebecq           #+#    #+#             */
-/*   Updated: 2026/02/18 20:08:03 by xlebecq          ###   ########.fr       */
+/*   Updated: 2026/02/18 22:10:59 by xlebecq          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -26,7 +26,7 @@ class RobotomyRequestForm : public AForm
 
 	public:
 		RobotomyRequestForm();
-		RobotomyRequestForm(std::string const &target);
+		RobotomyRequestForm(std::string target);
 		RobotomyRequestForm(RobotomyRequestForm const &copy);
 		RobotomyRequestForm	&operator=(RobotomyRequestForm const &copy);
 		~RobotomyRequestForm();

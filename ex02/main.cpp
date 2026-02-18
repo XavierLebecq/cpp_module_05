@@ -6,15 +6,14 @@
 /*   By: xlebecq <xlebecq@student.42.fr>            +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/02/14 22:42:08 by xlebecq           #+#    #+#             */
-/*   Updated: 2026/02/18 20:00:35 by xlebecq          ###   ########.fr       */
+/*   Updated: 2026/02/18 23:14:20 by xlebecq          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
 #include "Bureaucrat.hpp"
-#include "AForm.hpp"
-#include <iostream>
 #include "ShrubberyCreationForm.hpp"
 #include "RobotomyRequestForm.hpp"
+#include "PresidentialPardonForm.hpp"
 
 int	main()
 {
@@ -52,6 +51,17 @@ int	main()
 		roger.executeForm(robot);
 		roger.executeForm(robot);
 		roger.executeForm(robot);
+	}
+	catch (const std::exception &e)
+	{
+		std::cout << e.what() << std::endl;
+	}
+	try
+	{
+		PresidentialPardonForm pardon("Pardon");
+		Bureaucrat albert("Albert", 1);
+		albert.signForm(pardon);
+		albert.executeForm(pardon);
 	}
 	catch (const std::exception &e)
 	{

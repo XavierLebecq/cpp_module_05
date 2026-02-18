@@ -6,7 +6,7 @@
 /*   By: xlebecq <xlebecq@student.42.fr>            +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/02/18 17:53:04 by xlebecq           #+#    #+#             */
-/*   Updated: 2026/02/18 20:10:07 by xlebecq          ###   ########.fr       */
+/*   Updated: 2026/02/18 22:12:25 by xlebecq          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -21,7 +21,7 @@ RobotomyRequestForm::RobotomyRequestForm()
 	std::cout << "RobotomyRequestForm default constructor called." << std::endl;
 }
 
-RobotomyRequestForm::RobotomyRequestForm(std::string const &target)
+RobotomyRequestForm::RobotomyRequestForm(std::string const target)
 	: AForm("RobotomyRequestForm", 72, 45), _target(target)
 {
 	std::cout << "RobotomyRequestForm constructor called." << std::endl;

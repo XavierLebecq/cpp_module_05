@@ -6,7 +6,7 @@
 /*   By: xlebecq <xlebecq@student.42.fr>            +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/02/16 18:09:21 by xlebecq           #+#    #+#             */
-/*   Updated: 2026/02/18 20:08:19 by xlebecq          ###   ########.fr       */
+/*   Updated: 2026/02/18 22:11:18 by xlebecq          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -24,9 +24,10 @@ class ShrubberyCreationForm : public AForm
 
 	protected:
 		virtual void	executeAction() const;
+
 	public:
 		ShrubberyCreationForm();
-		ShrubberyCreationForm(std::string const &target);
+		ShrubberyCreationForm(std::string target);
 		ShrubberyCreationForm(ShrubberyCreationForm const &copy);
 		ShrubberyCreationForm &operator=(ShrubberyCreationForm const &copy);
 		~ShrubberyCreationForm();
