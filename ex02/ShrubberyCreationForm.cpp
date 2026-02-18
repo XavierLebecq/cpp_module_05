@@ -6,7 +6,7 @@
 /*   By: xlebecq <xlebecq@student.42.fr>            +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/02/16 21:09:28 by xlebecq           #+#    #+#             */
-/*   Updated: 2026/02/17 23:35:09 by xlebecq          ###   ########.fr       */
+/*   Updated: 2026/02/18 17:41:59 by xlebecq          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -40,7 +40,6 @@ ShrubberyCreationForm&	ShrubberyCreationForm::operator=
 		if (this != &copy)
 		{
 				AForm::operator=(copy);
-				_target = copy._target;
 		}
 		return *this;
 }

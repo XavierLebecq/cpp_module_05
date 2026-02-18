@@ -6,7 +6,7 @@
 #    By: xlebecq <xlebecq@student.42.fr>            +#+  +:+       +#+         #
 #                                                 +#+#+#+#+#+   +#+            #
 #    Created: 2026/02/14 22:25:11 by xlebecq           #+#    #+#              #
-#    Updated: 2026/02/17 23:45:20 by xlebecq          ###   ########.fr        #
+#    Updated: 2026/02/18 19:49:45 by xlebecq          ###   ########.fr        #
 #                                                                              #
 # **************************************************************************** #
 
@@ -16,7 +16,8 @@ CXXFLAGS	= -Wall -Wextra -Werror -std=c++98 -MMD -MP
 SRC			= main.cpp \
 			  Bureaucrat.cpp \
 			  AForm.cpp \
-			  ShrubberyCreationForm.cpp
+			  ShrubberyCreationForm.cpp \
+			  RobotomyRequestForm.cpp
 OBJ			= $(SRC:.cpp=.o)
 DEPS		= $(OBJ:.o=.d)
 
