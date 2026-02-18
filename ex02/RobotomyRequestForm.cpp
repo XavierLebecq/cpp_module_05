@@ -6,7 +6,7 @@
 /*   By: xlebecq <xlebecq@student.42.fr>            +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/02/18 17:53:04 by xlebecq           #+#    #+#             */
-/*   Updated: 2026/02/18 19:49:07 by xlebecq          ###   ########.fr       */
+/*   Updated: 2026/02/18 20:10:07 by xlebecq          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -39,6 +39,7 @@ RobotomyRequestForm&	RobotomyRequestForm::operator=
 	if (this != &copy)
 	{
 		AForm::operator=(copy);
+		_target = copy._target;
 	}
 	return *this;
 }
@@ -57,10 +58,10 @@ void	RobotomyRequestForm::executeAction() const
 		std::srand(std::time(0));
 		index = true;
 	}
-	std::cout << "Big Bada Boum" << std::endl;
+	std::cout << "Drilling noises" << std::endl;
 
 	if (std::rand() % 2)
-		std::cout << _target << "has been robotomized" << std::endl;
+		std::cout << _target << " has been robotomized" << std::endl;
 	else
-		std::cout << _target << "Robotomy failed" << std::endl;
+		std::cout << _target << " Robotomy failed" << std::endl;
 }

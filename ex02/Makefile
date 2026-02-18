@@ -6,7 +6,7 @@
 #    By: xlebecq <xlebecq@student.42.fr>            +#+  +:+       +#+         #
 #                                                 +#+#+#+#+#+   +#+            #
 #    Created: 2026/02/14 22:25:11 by xlebecq           #+#    #+#              #
-#    Updated: 2026/02/18 19:49:45 by xlebecq          ###   ########.fr        #
+#    Updated: 2026/02/18 20:10:55 by xlebecq          ###   ########.fr        #
 #                                                                              #
 # **************************************************************************** #
 
@@ -17,7 +17,9 @@ SRC			= main.cpp \
 			  Bureaucrat.cpp \
 			  AForm.cpp \
 			  ShrubberyCreationForm.cpp \
-			  RobotomyRequestForm.cpp
+			  RobotomyRequestForm.cpp \
+			  PresidentialPardonForm.cpp
+
 OBJ			= $(SRC:.cpp=.o)
 DEPS		= $(OBJ:.o=.d)
 

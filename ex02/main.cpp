@@ -6,7 +6,7 @@
 /*   By: xlebecq <xlebecq@student.42.fr>            +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/02/14 22:42:08 by xlebecq           #+#    #+#             */
-/*   Updated: 2026/02/18 19:55:17 by xlebecq          ###   ########.fr       */
+/*   Updated: 2026/02/18 20:00:35 by xlebecq          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -44,9 +44,14 @@ int	main()
 	}
 	try
 	{
-		RobotomyRequestForm robot("robot");
+		RobotomyRequestForm robot("Robot");
 		Bureaucrat roger("Roger", 1);
 		roger.signForm(robot);
+		roger.executeForm(robot);
+		roger.executeForm(robot);
+		roger.executeForm(robot);
+		roger.executeForm(robot);
+		roger.executeForm(robot);
 	}
 	catch (const std::exception &e)
 	{

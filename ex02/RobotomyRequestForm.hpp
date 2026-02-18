@@ -6,7 +6,7 @@
 /*   By: xlebecq <xlebecq@student.42.fr>            +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/02/18 11:09:30 by xlebecq           #+#    #+#             */
-/*   Updated: 2026/02/18 19:52:21 by xlebecq          ###   ########.fr       */
+/*   Updated: 2026/02/18 20:08:03 by xlebecq          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -19,7 +19,7 @@
 class RobotomyRequestForm : public AForm
 {
 	private:
-		std::string const	_target;
+		std::string	_target;
 
 	protected:
 		virtual void	executeAction() const;
