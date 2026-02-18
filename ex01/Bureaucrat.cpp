@@ -6,7 +6,7 @@
 /*   By: xlebecq <xlebecq@student.42.fr>            +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/02/14 22:45:31 by xlebecq           #+#    #+#             */
-/*   Updated: 2026/02/16 16:24:00 by xlebecq          ###   ########.fr       */
+/*   Updated: 2026/02/18 17:34:30 by xlebecq          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -54,12 +54,12 @@ Bureaucrat::~Bureaucrat()
 
 const char	*Bureaucrat::GradeTooLowException::what() const throw()
 {
-	return ("Grade too low.");
+	return ("Grade too low");
 }
 
 const char 	*Bureaucrat::GradeTooHighException::what() const throw()
 {
-	return ("Grade too high.");
+	return ("Grade too high");
 }
 
 const std::string&	Bureaucrat::getName() const
@@ -95,9 +95,10 @@ void	Bureaucrat::signForm(Form &f)
 	try
 	{
 		f.beSigned(*this);
-		std::cout << _name << " signed " << f.getName() << std::endl;
+		std::cout << _name << " signed " << f.getName() << "." 
+			<< std::endl;
 	}
-	catch (std::exception &e)
+	catch (const std::exception &e)
 	{
 		std::cout << _name << " couldn't sign " << f.getName() << " because "
 		<< e.what() << "." << std::endl;
@@ -106,7 +107,7 @@ void	Bureaucrat::signForm(Form &f)
 
 std::ostream&	operator<<(std::ostream &os, const Bureaucrat &b)
 {
-		os << b.getName() << ", bureaucrat grade " << b.getGrade()
-			<< ".";
-		return os;
+	os << b.getName() << ", bureaucrat grade " << b.getGrade()
+		<< ".";
+	return os;
 }

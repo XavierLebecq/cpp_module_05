@@ -6,7 +6,7 @@
 /*   By: xlebecq <xlebecq@student.42.fr>            +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/02/15 15:44:28 by xlebecq           #+#    #+#             */
-/*   Updated: 2026/02/16 16:37:48 by xlebecq          ###   ########.fr       */
+/*   Updated: 2026/02/18 17:29:39 by xlebecq          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -15,6 +15,7 @@
 
 #include <string>
 #include <exception> 
+#include <ostream>
 
 class Bureaucrat;
 
@@ -24,9 +25,10 @@ class Form
 		std::string	const	_name;
 		bool				_isSigned;
 		int const			_signGrade;
-		int	const			_execGrade;
+		int const			_execGrade;
 
 	public:
+		Form();
 		Form(std::string const &name, int signGrade,
 			int execGrade);
 		Form(Form const &copy);

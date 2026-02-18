@@ -6,13 +6,19 @@
 /*   By: xlebecq <xlebecq@student.42.fr>            +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/02/15 21:03:10 by xlebecq           #+#    #+#             */
-/*   Updated: 2026/02/16 16:41:11 by xlebecq          ###   ########.fr       */
+/*   Updated: 2026/02/18 17:33:52 by xlebecq          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
 #include "Form.hpp"
 #include "Bureaucrat.hpp"
 #include <iostream>
+
+Form::Form()
+	: _name("Default"), _isSigned(false), _signGrade(150), _execGrade(150)
+{
+	std::cout << "Form default constructor called." << std::endl;
+}
 
 Form::Form(std::string const &name, int signGrade, int execGrade)
 : _name(name), _isSigned(false), _signGrade(signGrade), _execGrade(execGrade)
@@ -21,7 +27,7 @@ Form::Form(std::string const &name, int signGrade, int execGrade)
 		throw GradeTooHighException();
 	if (_signGrade > 150 || _execGrade > 150)
 		throw GradeTooLowException();
-	std::cout << "Form constructor called" << std::endl;
+	std::cout << "Form constructor called." << std::endl;
 }
 
 Form::Form(Form const &copy)

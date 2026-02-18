@@ -6,17 +6,18 @@
 #    By: xlebecq <xlebecq@student.42.fr>            +#+  +:+       +#+         #
 #                                                 +#+#+#+#+#+   +#+            #
 #    Created: 2026/02/14 22:25:11 by xlebecq           #+#    #+#              #
-#    Updated: 2026/02/15 22:27:01 by xlebecq          ###   ########.fr        #
+#    Updated: 2026/02/18 16:07:26 by xlebecq          ###   ########.fr        #
 #                                                                              #
 # **************************************************************************** #
 
 NAME		= Bureaucrat
 CXX			= c++
-CXXFLAGS	= -Wall -Wextra -Werror -std=c++98
+CXXFLAGS	= -Wall -Wextra -Werror -std=c++98 -MMD -MP
 SRC			= main.cpp \
 			  Bureaucrat.cpp \
 			  Form.cpp
 OBJ			= $(SRC:.cpp=.o)
+DEPS		= $(OBJ:.o=.d)
 
 all: $(NAME)
 
@@ -27,7 +28,7 @@ $(NAME): $(OBJ)
 	$(CXX) $(CXXFLAGS) -c $< -o $@
 
 clean: 
-	rm -f $(OBJ)
+	rm -f $(OBJ) $(DEPS)
 
 fclean: clean
 	rm -f $(NAME)
@@ -35,4 +36,6 @@ fclean: clean
 re: fclean all
 
 .PHONY: all clean fclean re
+
+-include $(DEPS)
 			

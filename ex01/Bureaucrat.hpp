@@ -6,7 +6,7 @@
 /*   By: xlebecq <xlebecq@student.42.fr>            +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/02/14 22:43:36 by xlebecq           #+#    #+#             */
-/*   Updated: 2026/02/16 16:23:18 by xlebecq          ###   ########.fr       */
+/*   Updated: 2026/02/18 16:08:39 by xlebecq          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -30,7 +30,7 @@ class Bureaucrat
 		Bureaucrat &operator=(Bureaucrat const &copy);
 		~Bureaucrat();
 
-		const std::string&	getName() const;
+		std::string const&	getName() const;
 		int					getGrade() const;
 
 		void				incrementGrade();

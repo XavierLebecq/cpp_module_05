@@ -6,7 +6,7 @@
 /*   By: xlebecq <xlebecq@student.42.fr>            +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/02/14 22:42:08 by xlebecq           #+#    #+#             */
-/*   Updated: 2026/02/16 17:03:29 by xlebecq          ###   ########.fr       */
+/*   Updated: 2026/02/18 16:28:26 by xlebecq          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -16,37 +16,6 @@
 
 int	main()
 {
-	try {
-		Bureaucrat high("High", 0);
-		std::cout << high << std::endl;
-	}
-	catch (const std::exception &e) {
-		std::cout << e.what() << std::endl;
-	}
-	try {
-		Bureaucrat low("Low", 151);
-		std::cout << low << std::endl;
-	}
-	catch (const std::exception &e) {
-		std::cout << e.what() << std::endl;
-	}
-	try {
-		Bureaucrat bob("Bob", 42);
-		std::cout << bob << std::endl;
-		bob.incrementGrade();
-		std::cout << bob << std::endl;
-		bob.decrementGrade();
-		std::cout << bob << std::endl;
-		Bureaucrat copy(bob);
-		std::cout << copy << std::endl;;
-		Bureaucrat empty;
-		std::cout << empty << std::endl;
-		empty = copy;
-		std::cout << empty << std::endl;
-	}
-	catch (const std::exception &e) {
-			std::cout << e.what() << std::endl;
-	}
 	try
 	{
 		Bureaucrat albert("Albert", 5);
