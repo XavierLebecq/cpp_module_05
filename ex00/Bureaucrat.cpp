@@ -6,18 +6,14 @@
 /*   By: xlebecq <xlebecq@student.42.fr>            +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/02/14 22:45:31 by xlebecq           #+#    #+#             */
-/*   Updated: 2026/02/15 14:24:32 by xlebecq          ###   ########.fr       */
+/*   Updated: 2026/02/19 14:28:43 by xlebecq          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
 #include "Bureaucrat.hpp"
 #include <iostream>
 
-Bureaucrat::Bureaucrat()
-	:_name("Unknown"), _grade(150)
-{
-	std::cout << "Default constructor called." << std::endl;
-}
+Bureaucrat::Bureaucrat() :_name("Unknown"), _grade(150) {}
 
 Bureaucrat::Bureaucrat(std::string const &name, int grade)
 	: _name(name), _grade(grade)
@@ -31,20 +27,16 @@ Bureaucrat::Bureaucrat(std::string const &name, int grade)
 }
 
 Bureaucrat::Bureaucrat(Bureaucrat const &copy)
-	: _name(copy._name), _grade(copy._grade)
-{
-	std::cout << "Copy constructor called." << std::endl;
-}
+	: _name(copy._name), _grade(copy._grade) {}
 
 Bureaucrat	&Bureaucrat::operator=(Bureaucrat const &copy)
 {
-	if (this != &copy)
-	{
-		_grade = copy._grade;
-		std::cout << "Bureaucrat assignment operator called." << std::endl;
-	}
+	if (this != &copy) {
+		_grade = copy._grade; }
 	return (*this);
 }
+
+Bureaucrat::~Bureaucrat(){}
 
 const char	*Bureaucrat::GradeTooLowException::what() const throw()
 {
@@ -81,12 +73,12 @@ void	Bureaucrat::decrementGrade()
 			throw GradeTooLowException();
 	_grade++;
 	std::cout << "Bureaucrat " << _name << " is decremented to " << _grade
-			<< "." << std::endl;
+		<< "." << std::endl;
 }
 
 std::ostream&	operator<<(std::ostream &os, const Bureaucrat &b)
 {
-		os << b.getName() << ", bureaucrat grade " << b.getGrade()
-			<< ".";
-		return os;
+	os << b.getName() << ", bureaucrat grade " << b.getGrade()
+		<< ".";
+	return (os);
 }

@@ -6,16 +6,16 @@
 /*   By: xlebecq <xlebecq@student.42.fr>            +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/02/14 22:43:36 by xlebecq           #+#    #+#             */
-/*   Updated: 2026/02/15 14:34:18 by xlebecq          ###   ########.fr       */
+/*   Updated: 2026/02/19 14:04:48 by xlebecq          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
 #ifndef BUREAUCRAT_HPP
 # define BUREAUCRAT_HPP
 
-#include <string>
-#include <exception>
-#include <ostream>
+# include <string>
+# include <exception>
+# include <ostream>
 
 class Bureaucrat
 {
@@ -27,23 +27,21 @@ class Bureaucrat
 		Bureaucrat(std::string const &name, int grade);
 		Bureaucrat(Bureaucrat const &copy);
 		Bureaucrat &operator=(Bureaucrat const &copy);
+		~Bureaucrat();
 
-		const std::string&	getName() const;
+		std::string const&	getName() const;
 		int					getGrade() const;
-
 		void				incrementGrade();
 		void				decrementGrade();
 
-		class GradeTooLowException : public std::exception
-		{
-				public:
-					const char	*what() const throw();
-		};
-		class GradeTooHighException : public std::exception
-		{
-				public:
-					const char	*what() const throw();
-		};
+		class GradeTooLowException : public std::exception {
+			public:
+				const char	*what() const throw(); };
+		class GradeTooHighException : public std::exception {
+			public:
+				const char	*what() const throw(); };
 };
+
 std::ostream& operator<<(std::ostream &os, const Bureaucrat &b);
+
 #endif
