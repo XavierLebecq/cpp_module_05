@@ -6,18 +6,19 @@
 /*   By: xlebecq <xlebecq@student.42.fr>            +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/02/14 22:43:36 by xlebecq           #+#    #+#             */
-/*   Updated: 2026/02/18 16:08:39 by xlebecq          ###   ########.fr       */
+/*   Updated: 2026/02/19 16:02:09 by xlebecq          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
 #ifndef BUREAUCRAT_HPP
 # define BUREAUCRAT_HPP
 
-#include <string>
-#include <exception>
-#include <ostream>
+# include <string>
+# include <exception>
+# include <ostream>
 
 class Form;
+
 class Bureaucrat
 {
 	private:
@@ -30,23 +31,24 @@ class Bureaucrat
 		Bureaucrat &operator=(Bureaucrat const &copy);
 		~Bureaucrat();
 
-		std::string const&	getName() const;
+		std::string const	&getName() const;
 		int					getGrade() const;
-
 		void				incrementGrade();
 		void				decrementGrade();
+		void				signForm(Form &f);
 
 		class GradeTooLowException : public std::exception
 		{
-				public:
-					const char	*what() const throw();
+			public:
+				virtual const char	*what() const throw();
 		};
 		class GradeTooHighException : public std::exception
 		{
-				public:
-					const char	*what() const throw();
+			public:
+				virtual const char	*what() const throw();
 		};
-		void	signForm(Form &f);
 };
+
 std::ostream& operator<<(std::ostream &os, const Bureaucrat &b);
+
 #endif

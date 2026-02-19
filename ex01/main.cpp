@@ -6,7 +6,7 @@
 /*   By: xlebecq <xlebecq@student.42.fr>            +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/02/14 22:42:08 by xlebecq           #+#    #+#             */
-/*   Updated: 2026/02/18 16:28:26 by xlebecq          ###   ########.fr       */
+/*   Updated: 2026/02/19 17:55:55 by xlebecq          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -22,12 +22,14 @@ int	main()
 		Form contract("Contract", 4, 1);
 		std::cout << contract << std::endl;
 		albert.signForm(contract);
-		std::cout << contract << std::endl;
 	}
 	catch (const std::exception &e)
 	{
 		std::cout << e.what() << std::endl;
 	}
+	
+	std::cout << std::endl;
+
 	try
 	{
 		Bureaucrat gilbert("Gilbert", 3);
@@ -35,12 +37,15 @@ int	main()
 		std::cout << impots << std::endl;
 		gilbert.signForm(impots);
 		std::cout << impots << std::endl;
+		gilbert.signForm(impots);
+		std::cout << std::endl;
+		
 		Form equal("Equal", 2, 5);
 		std::cout << equal << std::endl;
 		equal = impots;
-		std::cout << equal << std::endl;
+		std::cout << equal << " (equal = impots) " << std::endl;
 		Form copy(impots);
-		std::cout << copy << std::endl;
+		std::cout << copy << " copy(impots) " << std::endl;
 		gilbert.signForm(impots);
 	}
 	catch (const std::exception &e)
@@ -51,13 +56,14 @@ int	main()
 	{
 		Form urssaf("Urssaf", 0, 1);
 	}
+	
 	catch (const std::exception &e)
 	{
 		std::cout << e.what() << std::endl;
 	}
 	try
 	{
-		Form Are("Are", 151, 1);
+		Form are("Are", 151, 1);
 	}
 	catch (const std::exception &e)
 	{
