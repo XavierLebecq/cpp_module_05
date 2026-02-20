@@ -6,7 +6,7 @@
 /*   By: xlebecq <xlebecq@student.42.fr>            +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/02/14 22:43:36 by xlebecq           #+#    #+#             */
-/*   Updated: 2026/02/19 14:04:48 by xlebecq          ###   ########.fr       */
+/*   Updated: 2026/02/19 15:54:14 by xlebecq          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -34,12 +34,16 @@ class Bureaucrat
 		void				incrementGrade();
 		void				decrementGrade();
 
-		class GradeTooLowException : public std::exception {
+		class GradeTooLowException : public std::exception
+		{
 			public:
-				const char	*what() const throw(); };
-		class GradeTooHighException : public std::exception {
+				virtual const char	*what() const throw();
+		};
+		class GradeTooHighException : public std::exception
+		{
 			public:
-				const char	*what() const throw(); };
+				virtual const char	*what() const throw();
+		};
 };
 
 std::ostream& operator<<(std::ostream &os, const Bureaucrat &b);

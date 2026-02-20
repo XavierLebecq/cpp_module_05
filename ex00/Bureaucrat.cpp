@@ -6,7 +6,7 @@
 /*   By: xlebecq <xlebecq@student.42.fr>            +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/02/14 22:45:31 by xlebecq           #+#    #+#             */
-/*   Updated: 2026/02/19 14:28:43 by xlebecq          ###   ########.fr       */
+/*   Updated: 2026/02/20 11:56:45 by xlebecq          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -18,12 +18,10 @@ Bureaucrat::Bureaucrat() :_name("Unknown"), _grade(150) {}
 Bureaucrat::Bureaucrat(std::string const &name, int grade)
 	: _name(name), _grade(grade)
 {
-	if (_grade > 150)
+	if (grade > 150)
 		throw GradeTooLowException();
-	if (_grade < 1)
+	if (grade < 1)
 		throw GradeTooHighException();
-	std::cout << "Bureaucrat " << _name << " created with grade " << _grade
-		<< "." << std::endl;
 }
 
 Bureaucrat::Bureaucrat(Bureaucrat const &copy)
@@ -31,22 +29,14 @@ Bureaucrat::Bureaucrat(Bureaucrat const &copy)
 
 Bureaucrat	&Bureaucrat::operator=(Bureaucrat const &copy)
 {
-	if (this != &copy) {
-		_grade = copy._grade; }
+	if (this != &copy)
+	{
+		_grade = copy._grade;
+	}
 	return (*this);
 }
 
 Bureaucrat::~Bureaucrat(){}
-
-const char	*Bureaucrat::GradeTooLowException::what() const throw()
-{
-	return ("Grade too low.");
-}
-
-const char 	*Bureaucrat::GradeTooHighException::what() const throw()
-{
-	return ("Grade too high.");
-}
 
 const std::string&	Bureaucrat::getName() const
 {
@@ -61,24 +51,29 @@ int	Bureaucrat::getGrade() const
 void	Bureaucrat::incrementGrade()
 {
 	if (_grade <= 1)
-			throw GradeTooHighException();
+		throw GradeTooHighException();
 	_grade--;
-	std::cout << "Bureaucrat " << _name << " is incremented to " << _grade
-		<< "." << std::endl;
 }
 
 void	Bureaucrat::decrementGrade()
 {
 	if (_grade >= 150)
-			throw GradeTooLowException();
+		throw GradeTooLowException();
 	_grade++;
-	std::cout << "Bureaucrat " << _name << " is decremented to " << _grade
-		<< "." << std::endl;
+}
+
+const char	*Bureaucrat::GradeTooLowException::what() const throw()
+{
+	return ("Grade too low");
+}
+
+const char 	*Bureaucrat::GradeTooHighException::what() const throw()
+{
+	return ("Grade too high");
 }
 
 std::ostream&	operator<<(std::ostream &os, const Bureaucrat &b)
 {
-	os << b.getName() << ", bureaucrat grade " << b.getGrade()
-		<< ".";
+	os << b.getName() << ", bureaucrat grade " << b.getGrade() << ".";
 	return (os);
 }
