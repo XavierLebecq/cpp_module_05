@@ -6,7 +6,7 @@
 /*   By: xlebecq <xlebecq@student.42.fr>            +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/02/14 22:45:31 by xlebecq           #+#    #+#             */
-/*   Updated: 2026/02/17 23:59:47 by xlebecq          ###   ########.fr       */
+/*   Updated: 2026/02/20 21:52:06 by xlebecq          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -27,40 +27,21 @@ Bureaucrat::Bureaucrat(std::string const &name, int grade)
 		throw GradeTooLowException();
 	if (_grade < 1)
 		throw GradeTooHighException();
-	std::cout << "Bureaucrat " << _name << " created with grade " << _grade
-		<< "." << std::endl;
 }
 
 Bureaucrat::Bureaucrat(Bureaucrat const &copy)
-	: _name(copy._name), _grade(copy._grade)
-{
-	std::cout << "Copy constructor called." << std::endl;
-}
+	: _name(copy._name), _grade(copy._grade) {}
 
 Bureaucrat	&Bureaucrat::operator=(Bureaucrat const &copy)
 {
 	if (this != &copy)
 	{
 		_grade = copy._grade;
-		std::cout << "Bureaucrat assignment operator called." << std::endl;
 	}
 	return (*this);
 }
 
-Bureaucrat::~Bureaucrat()
-{
-	std::cout << "Bureaucrat destructor called." << std::endl;
-}
-
-const char	*Bureaucrat::GradeTooLowException::what() const throw()
-{
-	return ("Grade too low.");
-}
-
-const char 	*Bureaucrat::GradeTooHighException::what() const throw()
-{
-	return ("Grade too high.");
-}
+Bureaucrat::~Bureaucrat() {}
 
 const std::string&	Bureaucrat::getName() const
 {
@@ -118,6 +99,15 @@ void	Bureaucrat::executeForm(AForm const &form) const
 		std::cout << _name << " couldn't execute " << form.getName()
 			<< " because " << e.what() << std::endl;
 	}
+}
+const char	*Bureaucrat::GradeTooLowException::what() const throw()
+{
+	return ("Grade too low.");
+}
+
+const char 	*Bureaucrat::GradeTooHighException::what() const throw()
+{
+	return ("Grade too high.");
 }
 
 std::ostream&	operator<<(std::ostream &os, const Bureaucrat &b)

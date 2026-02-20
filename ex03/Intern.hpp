@@ -6,7 +6,7 @@
 /*   By: xlebecq <xlebecq@student.42.fr>            +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/02/19 00:04:47 by xlebecq           #+#    #+#             */
-/*   Updated: 2026/02/19 01:42:28 by xlebecq          ###   ########.fr       */
+/*   Updated: 2026/02/19 11:01:47 by xlebecq          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -19,8 +19,9 @@ class Intern
 {
 	public:
 		Intern();
-		Intern(Intern const *copy);
+		Intern(Intern const &copy);
 		Intern	&operator=(const Intern &copy);
 		~Intern();
 		AForm*	makeForm(std::string name, std::string target);
 };
+#endif
