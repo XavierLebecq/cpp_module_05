@@ -6,13 +6,16 @@
 /*   By: xlebecq <xlebecq@student.42.fr>            +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/02/15 21:03:10 by xlebecq           #+#    #+#             */
-/*   Updated: 2026/02/17 23:58:48 by xlebecq          ###   ########.fr       */
+/*   Updated: 2026/02/21 00:02:05 by xlebecq          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
 #include "AForm.hpp"
 #include "Bureaucrat.hpp"
 #include <iostream>
+
+AForm::AForm()
+	: _name("Default"), _isSigned(false), _signGrade(150), _execGrade(150) {}
 
 AForm::AForm(std::string const &name, int signGrade, int execGrade)
 : _name(name), _isSigned(false), _signGrade(signGrade), _execGrade(execGrade)
@@ -21,15 +24,10 @@ AForm::AForm(std::string const &name, int signGrade, int execGrade)
 		throw GradeTooHighException();
 	if (_signGrade > 150 || _execGrade > 150)
 		throw GradeTooLowException();
-	std::cout << "AForm constructor called." << std::endl;
 }
 
-AForm::AForm(AForm const &copy)
-: _name(copy._name), _isSigned(copy._isSigned), _signGrade(copy._signGrade),
-_execGrade(copy._execGrade)
-{
-	std::cout << "AForm copy constructor called." << std::endl;
-}
+AForm::AForm(AForm const &copy) : _name(copy._name), _isSigned(copy._isSigned),
+_signGrade(copy._signGrade), _execGrade(copy._execGrade) {}
 
 AForm&	AForm::operator=(AForm const &copy)
 {
@@ -37,14 +35,10 @@ AForm&	AForm::operator=(AForm const &copy)
 	{
 		_isSigned = copy._isSigned;
 	}
-	std::cout << "AForm operator assignment called." << std::endl;
 	return *this;
 }
 
-AForm::~AForm() 
-{
-	std::cout << "AForm destructor called." << std::endl;
-}
+AForm::~AForm() {}
 
 const std::string&	AForm::getName() const
 {

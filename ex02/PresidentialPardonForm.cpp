@@ -6,7 +6,7 @@
 /*   By: xlebecq <xlebecq@student.42.fr>            +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/02/18 20:41:44 by xlebecq           #+#    #+#             */
-/*   Updated: 2026/02/18 22:59:25 by xlebecq          ###   ########.fr       */
+/*   Updated: 2026/02/20 23:18:07 by xlebecq          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -15,24 +15,13 @@
 #include "AForm.hpp"
 
 PresidentialPardonForm::PresidentialPardonForm()
-	: AForm("PresidentialPardonForm", 25, 5), _target("Unknown")
-{
-		std::cout << "PresidentialPardonForm default constructor called." <<
-			std::endl;
-}
+	: AForm("PresidentialPardonForm", 25, 5), _target("Unknown") {}
 
 PresidentialPardonForm::PresidentialPardonForm(std::string target)
-	: AForm("PresidentialPardonForm", 25, 5), _target(target)
-{
-	std::cout << "PresidentialPardonForm constructor called." << std::endl;
-}
+	: AForm("PresidentialPardonForm", 25, 5), _target(target) {}
 
 PresidentialPardonForm::PresidentialPardonForm(PresidentialPardonForm const &copy)
-	: AForm(copy), _target(copy._target)
-{
-		std::cout << "PresidentialPardonForm copy constructor called."
-			<< std::endl;
-}
+	: AForm(copy), _target(copy._target) {}
 
 PresidentialPardonForm&	PresidentialPardonForm::operator=(PresidentialPardonForm const &copy)
 {
@@ -40,16 +29,11 @@ PresidentialPardonForm&	PresidentialPardonForm::operator=(PresidentialPardonForm
 	{
 		AForm::operator=(copy);
 		_target = copy._target;
-		std::cout << "PresidentialPardonForm assignment operator called."
-			<< std::endl;
 	}
 	return *this;
 }
 
-PresidentialPardonForm::~PresidentialPardonForm()
-{
-	std::cout << "PresidentialPardonForm destructor called." << std::endl;
-}
+PresidentialPardonForm::~PresidentialPardonForm() {}
 
 void	PresidentialPardonForm::executeAction() const
 {

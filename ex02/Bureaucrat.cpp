@@ -6,7 +6,7 @@
 /*   By: xlebecq <xlebecq@student.42.fr>            +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/02/14 22:45:31 by xlebecq           #+#    #+#             */
-/*   Updated: 2026/02/20 21:52:06 by xlebecq          ###   ########.fr       */
+/*   Updated: 2026/02/20 23:13:26 by xlebecq          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -15,10 +15,7 @@
 #include <iostream>
 
 Bureaucrat::Bureaucrat()
-	:_name("Unknown"), _grade(150)
-{
-	std::cout << "Default constructor called." << std::endl;
-}
+	:_name("Unknown"), _grade(150) {}
 
 Bureaucrat::Bureaucrat(std::string const &name, int grade)
 	: _name(name), _grade(grade)
@@ -58,8 +55,6 @@ void	Bureaucrat::incrementGrade()
 	if (_grade <= 1)
 			throw GradeTooHighException();
 	_grade--;
-	std::cout << "Bureaucrat " << _name << " is incremented to " << _grade
-		<< "." << std::endl;
 }
 
 void	Bureaucrat::decrementGrade()
@@ -67,8 +62,6 @@ void	Bureaucrat::decrementGrade()
 	if (_grade >= 150)
 			throw GradeTooLowException();
 	_grade++;
-	std::cout << "Bureaucrat " << _name << " is decremented to " << _grade
-			<< "." << std::endl;
 }
 
 void	Bureaucrat::signForm(AForm &f)
@@ -82,7 +75,7 @@ void	Bureaucrat::signForm(AForm &f)
 	catch (const std::exception &e)
 	{
 		std::cout << _name << " couldn't sign " << f.getName() << " because "
-		<< e.what() << std::endl;
+		<< e.what() << "." << std::endl;
 	}
 }
 

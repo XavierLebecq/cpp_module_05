@@ -6,7 +6,7 @@
 /*   By: xlebecq <xlebecq@student.42.fr>            +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/02/14 22:43:36 by xlebecq           #+#    #+#             */
-/*   Updated: 2026/02/20 21:50:10 by xlebecq          ###   ########.fr       */
+/*   Updated: 2026/02/20 23:28:08 by xlebecq          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -24,6 +24,7 @@ class Bureaucrat
 	private:
 		std::string const	_name;
 		int					_grade;
+
 	public:
 		Bureaucrat();
 		Bureaucrat(std::string const &name, int grade);
@@ -41,12 +42,12 @@ class Bureaucrat
 		class GradeTooLowException : public std::exception
 		{
 			public:
-				const char	*what() const throw();
+				virtual const char	*what() const throw();
 		};
 		class GradeTooHighException : public std::exception
 		{
 			public:
-				const char	*what() const throw();
+				virtual const char	*what() const throw();
 		};
 };
 

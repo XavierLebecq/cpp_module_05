@@ -6,7 +6,7 @@
 /*   By: xlebecq <xlebecq@student.42.fr>            +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/02/14 22:42:08 by xlebecq           #+#    #+#             */
-/*   Updated: 2026/02/18 23:14:20 by xlebecq          ###   ########.fr       */
+/*   Updated: 2026/02/20 23:16:43 by xlebecq          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -14,6 +14,7 @@
 #include "ShrubberyCreationForm.hpp"
 #include "RobotomyRequestForm.hpp"
 #include "PresidentialPardonForm.hpp"
+#include <iostream>
 
 int	main()
 {
@@ -30,6 +31,10 @@ int	main()
 	{
 		std::cout << e.what() << std::endl;
 	}		
+
+	std::cout << std::endl << "--------------------------------------------"
+	<< std::endl << std::endl;
+
 	try
 	{
 		ShrubberyCreationForm appletree("appletree");
@@ -41,6 +46,10 @@ int	main()
 	{
 		std::cout << e.what() << std::endl;
 	}
+
+	std::cout << std::endl << "--------------------------------------------"
+	<< std::endl << std::endl;
+
 	try
 	{
 		RobotomyRequestForm robot("Robot");
@@ -56,6 +65,10 @@ int	main()
 	{
 		std::cout << e.what() << std::endl;
 	}
+
+	std::cout << std::endl << "--------------------------------------------"
+	<< std::endl << std::endl;
+
 	try
 	{
 		PresidentialPardonForm pardon("Pardon");
@@ -67,6 +80,7 @@ int	main()
 	{
 		std::cout << e.what() << std::endl;
 	}
+
 	return (0);
 }
 

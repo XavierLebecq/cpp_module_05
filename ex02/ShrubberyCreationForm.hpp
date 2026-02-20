@@ -6,7 +6,7 @@
 /*   By: xlebecq <xlebecq@student.42.fr>            +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/02/16 18:09:21 by xlebecq           #+#    #+#             */
-/*   Updated: 2026/02/18 22:11:18 by xlebecq          ###   ########.fr       */
+/*   Updated: 2026/02/20 23:27:44 by xlebecq          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -35,7 +35,7 @@ class ShrubberyCreationForm : public AForm
 	class ofstreamErrorException : public std::exception
 	{
 		public:
-			const char *what() const throw();
+			virtual const char *what() const throw();
 	};
 };
 #endif
