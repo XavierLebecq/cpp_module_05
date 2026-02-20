@@ -6,7 +6,7 @@
 /*   By: xlebecq <xlebecq@student.42.fr>            +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/02/14 22:45:31 by xlebecq           #+#    #+#             */
-/*   Updated: 2026/02/19 17:39:21 by xlebecq          ###   ########.fr       */
+/*   Updated: 2026/02/20 12:20:11 by xlebecq          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -24,8 +24,6 @@ Bureaucrat::Bureaucrat(std::string const &name, int grade)
 		throw GradeTooLowException();
 	if (_grade < 1)
 		throw GradeTooHighException();
-	std::cout << "Bureaucrat " << _name << " created with grade " << _grade
-		<< std::endl;
 }
 
 Bureaucrat::Bureaucrat(Bureaucrat const &copy)
@@ -57,8 +55,6 @@ void	Bureaucrat::incrementGrade()
 	if (_grade <= 1)
 		throw GradeTooHighException();
 	_grade--;
-	std::cout << "Bureaucrat " << _name << " is incremented to " << _grade
-		<< std::endl;
 }
 
 void	Bureaucrat::decrementGrade()
@@ -66,8 +62,6 @@ void	Bureaucrat::decrementGrade()
 	if (_grade >= 150)
 		throw GradeTooLowException();
 	_grade++;
-	std::cout << "Bureaucrat " << _name << " is decremented to " << _grade
-		<< std::endl;
 }
 
 void	Bureaucrat::signForm(Form &f)
@@ -80,7 +74,7 @@ void	Bureaucrat::signForm(Form &f)
 	catch (const std::exception &e)
 	{
 		std::cout << _name << " couldn't sign " << f.getName() << " because "
-		<< e.what() << std::endl;
+		<< e.what() << "." << std::endl;
 	}
 }
 
@@ -96,6 +90,6 @@ const char 	*Bureaucrat::GradeTooHighException::what() const throw()
 
 std::ostream&	operator<<(std::ostream &os, const Bureaucrat &b)
 {
-	os << b.getName() << ", bureaucrat grade " << b.getGrade();
+	os << b.getName() << ", bureaucrat grade " << b.getGrade() << ".";
 	return (os);
 }

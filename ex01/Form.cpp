@@ -6,7 +6,7 @@
 /*   By: xlebecq <xlebecq@student.42.fr>            +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/02/15 21:03:10 by xlebecq           #+#    #+#             */
-/*   Updated: 2026/02/19 16:00:26 by xlebecq          ###   ########.fr       */
+/*   Updated: 2026/02/20 12:29:02 by xlebecq          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -81,12 +81,13 @@ const char	*Form::GradeTooHighException::what() const throw()
 
 const char *Form::AlreadySignedException::what() const throw()
 {
-	return "form is already signed";
+	return "Form is already signed";
 }
 std::ostream&	operator<<(std::ostream &os, Form const &f)
 {
-	os << "Form " << f.getName() << " is " << (f.isSigned() ? "signed" : "not signed")
-	<< ", SignGrade : " << f.getSignGrade() << ", ExecGrade: " << f.getExecGrade();
+	os << f.getName() << " is " << (f.isSigned() ? "signed" : "not signed")
+	<< ", SignGrade : " << f.getSignGrade() << ", ExecGrade: " << f.getExecGrade()
+	<< ".";
 	return (os);
 }
 

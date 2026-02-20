@@ -6,7 +6,7 @@
 /*   By: xlebecq <xlebecq@student.42.fr>            +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/02/15 15:44:28 by xlebecq           #+#    #+#             */
-/*   Updated: 2026/02/19 15:58:36 by xlebecq          ###   ########.fr       */
+/*   Updated: 2026/02/20 21:48:36 by xlebecq          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -29,8 +29,7 @@ class Form
 
 	public:
 		Form();
-		Form(std::string const &name, int signGrade,
-			int execGrade);
+		Form(std::string const &name, int signGrade, int execGrade);
 		Form(Form const &copy);
 		Form &operator=(Form const &copy);
 		~Form();
