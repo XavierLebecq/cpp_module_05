@@ -6,7 +6,7 @@
 /*   By: xlebecq <xlebecq@student.42.fr>            +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/02/15 21:03:10 by xlebecq           #+#    #+#             */
-/*   Updated: 2026/02/17 23:58:48 by xlebecq          ###   ########.fr       */
+/*   Updated: 2026/02/21 12:26:05 by xlebecq          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -21,15 +21,11 @@ AForm::AForm(std::string const &name, int signGrade, int execGrade)
 		throw GradeTooHighException();
 	if (_signGrade > 150 || _execGrade > 150)
 		throw GradeTooLowException();
-	std::cout << "AForm constructor called." << std::endl;
 }
 
 AForm::AForm(AForm const &copy)
 : _name(copy._name), _isSigned(copy._isSigned), _signGrade(copy._signGrade),
-_execGrade(copy._execGrade)
-{
-	std::cout << "AForm copy constructor called." << std::endl;
-}
+_execGrade(copy._execGrade) {}
 
 AForm&	AForm::operator=(AForm const &copy)
 {
@@ -37,14 +33,10 @@ AForm&	AForm::operator=(AForm const &copy)
 	{
 		_isSigned = copy._isSigned;
 	}
-	std::cout << "AForm operator assignment called." << std::endl;
 	return *this;
 }
 
-AForm::~AForm() 
-{
-	std::cout << "AForm destructor called." << std::endl;
-}
+AForm::~AForm() {}
 
 const std::string&	AForm::getName() const
 {
@@ -68,22 +60,22 @@ int	AForm::getExecGrade() const
 
 const char	*AForm::GradeTooLowException::what() const throw()
 {
-	return "Grade too low.";
+	return "Grade too low";
 }
 
 const char	*AForm::GradeTooHighException::what() const throw()
 {
-	return "Grade too high.";
+	return "Grade too high";
 }
 
 const char *AForm::AlreadySignedException::what() const throw()
 {
-	return "form is already signed.";
+	return "form is already signed";
 }
 
 const char	*AForm::NotSignedException::what() const throw()
 {
-	return "Form is not signed.";
+	return "Form is not signed";
 }
 
 void	AForm::beSigned(Bureaucrat const &b)
@@ -106,8 +98,8 @@ void	AForm::execute(Bureaucrat const &executor) const
 
 std::ostream&	operator<<(std::ostream &os, AForm const &f)
 {
-	os << "AForm " << f.getName() << " is " << (f.isSigned() ? "signed" : "not signed")
-	<< ", SignGrade : " << f.getSignGrade() << ", ExecGrade: " << f.getExecGrade();
+	os << "AForm " << f.getName() << " is " << (f.isSigned() ? "signed"
+	: "not signed") << ", SignGrade : " << f.getSignGrade() << ", ExecGrade: "
+	<< f.getExecGrade();
 	return (os);
 }
-

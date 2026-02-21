@@ -6,7 +6,7 @@
 /*   By: xlebecq <xlebecq@student.42.fr>            +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/02/14 22:42:08 by xlebecq           #+#    #+#             */
-/*   Updated: 2026/02/20 11:48:25 by xlebecq          ###   ########.fr       */
+/*   Updated: 2026/02/21 12:36:43 by xlebecq          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -29,8 +29,6 @@ int	main()
 		std::cout << empty << " (created)" << std::endl;
 		empty = copy;
 		std::cout << empty << " (operator=)" << std::endl;
-		empty = empty;
-		std::cout << empty << " (operator= same object)" << std::endl;
 	}
 	catch (const std::exception &e)
 	{

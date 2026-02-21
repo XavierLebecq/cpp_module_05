@@ -6,7 +6,7 @@
 /*   By: xlebecq <xlebecq@student.42.fr>            +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/02/14 22:43:36 by xlebecq           #+#    #+#             */
-/*   Updated: 2026/02/19 15:54:14 by xlebecq          ###   ########.fr       */
+/*   Updated: 2026/02/21 12:32:31 by xlebecq          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -22,6 +22,7 @@ class Bureaucrat
 	private:
 		std::string const	_name;
 		int					_grade;
+
 	public:
 		Bureaucrat();
 		Bureaucrat(std::string const &name, int grade);

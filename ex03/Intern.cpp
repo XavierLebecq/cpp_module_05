@@ -6,7 +6,7 @@
 /*   By: xlebecq <xlebecq@student.42.fr>            +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/02/19 01:42:37 by xlebecq           #+#    #+#             */
-/*   Updated: 2026/02/19 12:20:34 by xlebecq          ###   ########.fr       */
+/*   Updated: 2026/02/21 12:31:29 by xlebecq          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -18,12 +18,14 @@
 
 Intern::Intern(){}
 
-Intern::Intern(Intern const &copy){
+Intern::Intern(Intern const &copy)
+{
 		if (this != &copy)
 				*this = copy;
 }
 
-Intern&	Intern::operator=(Intern const &copy){
+Intern&	Intern::operator=(Intern const &copy)
+{
 		(void)copy;
 		return *this;
 }

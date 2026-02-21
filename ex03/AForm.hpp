@@ -6,7 +6,7 @@
 /*   By: xlebecq <xlebecq@student.42.fr>            +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/02/15 15:44:28 by xlebecq           #+#    #+#             */
-/*   Updated: 2026/02/17 22:58:11 by xlebecq          ###   ########.fr       */
+/*   Updated: 2026/02/21 11:59:34 by xlebecq          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -31,40 +31,40 @@ class AForm
 		virtual void		executeAction() const = 0;
 	
 	public:
-		AForm(std::string const &name, int signGrade,
-			int execGrade);
+		AForm(std::string const &name, int signGrade, int execGrade);
 		AForm(AForm const &copy);
 		AForm &operator=(AForm const &copy);
 		virtual ~AForm();
-
-		class GradeTooLowException : public std::exception
-		{
-			public:
-				const char*	what() const throw();
-		};
-		class GradeTooHighException : public std::exception
-		{
-			public:
-				const char*	what() const throw();
-		};
-		class AlreadySignedException : public std::exception
-		{
-			public:
-				const char* what() const throw();
-		};
-		class NotSignedException : public std::exception
-		{
-			public:
-				const char*	what() const throw();
-		};
 
 		std::string const	&getName() const;
 		bool				isSigned() const;
 		int					getSignGrade() const;
 		int					getExecGrade() const;
-
 		void				beSigned(Bureaucrat	const &b);
 		void				execute(Bureaucrat const &executor) const;
+		
+		class GradeTooLowException : public std::exception
+		{
+			public:
+				virtual const char*	what() const throw();
+		};
+		class GradeTooHighException : public std::exception
+		{
+			public:
+				virtual const char*	what() const throw();
+		};
+		class AlreadySignedException : public std::exception
+		{
+			public:
+				virtual const char* what() const throw();
+		};
+		class NotSignedException : public std::exception
+		{
+			public:
+				virtual const char*	what() const throw();
+		};
 };
+
 std::ostream&	operator<<(std::ostream &os, AForm const &f);
+
 #endif

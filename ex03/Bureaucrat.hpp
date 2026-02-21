@@ -6,7 +6,7 @@
 /*   By: xlebecq <xlebecq@student.42.fr>            +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/02/14 22:43:36 by xlebecq           #+#    #+#             */
-/*   Updated: 2026/02/17 23:09:12 by xlebecq          ###   ########.fr       */
+/*   Updated: 2026/02/21 11:55:06 by xlebecq          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -18,6 +18,7 @@
 #include <ostream>
 
 class AForm;
+
 class Bureaucrat
 {
 	private:
@@ -32,9 +33,10 @@ class Bureaucrat
 
 		const std::string&	getName() const;
 		int					getGrade() const;
-
 		void				incrementGrade();
 		void				decrementGrade();
+		void				signForm(AForm &f);
+		void				executeForm(AForm const &form) const;
 
 		class GradeTooLowException : public std::exception
 		{
@@ -46,8 +48,8 @@ class Bureaucrat
 				public:
 					const char	*what() const throw();
 		};
-		void	signForm(AForm &f);
-		void	executeForm(AForm const &form) const;
 };
+
 std::ostream& operator<<(std::ostream &os, const Bureaucrat &b);
+
 #endif

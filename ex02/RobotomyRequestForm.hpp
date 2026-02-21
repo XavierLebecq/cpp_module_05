@@ -6,7 +6,7 @@
 /*   By: xlebecq <xlebecq@student.42.fr>            +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/02/18 11:09:30 by xlebecq           #+#    #+#             */
-/*   Updated: 2026/02/18 22:10:59 by xlebecq          ###   ########.fr       */
+/*   Updated: 2026/02/21 11:14:36 by xlebecq          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -31,4 +31,5 @@ class RobotomyRequestForm : public AForm
 		RobotomyRequestForm	&operator=(RobotomyRequestForm const &copy);
 		~RobotomyRequestForm();
 };
+
 #endif

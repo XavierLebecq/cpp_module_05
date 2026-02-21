@@ -6,7 +6,7 @@
 /*   By: xlebecq <xlebecq@student.42.fr>            +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/02/18 20:41:44 by xlebecq           #+#    #+#             */
-/*   Updated: 2026/02/20 23:18:07 by xlebecq          ###   ########.fr       */
+/*   Updated: 2026/02/21 11:17:15 by xlebecq          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -20,10 +20,11 @@ PresidentialPardonForm::PresidentialPardonForm()
 PresidentialPardonForm::PresidentialPardonForm(std::string target)
 	: AForm("PresidentialPardonForm", 25, 5), _target(target) {}
 
-PresidentialPardonForm::PresidentialPardonForm(PresidentialPardonForm const &copy)
-	: AForm(copy), _target(copy._target) {}
+PresidentialPardonForm::PresidentialPardonForm
+(PresidentialPardonForm const &copy) : AForm(copy), _target(copy._target) {}
 
-PresidentialPardonForm&	PresidentialPardonForm::operator=(PresidentialPardonForm const &copy)
+PresidentialPardonForm&	PresidentialPardonForm::operator=
+	(PresidentialPardonForm const &copy)
 {
 	if (this != &copy)
 	{
@@ -37,5 +38,6 @@ PresidentialPardonForm::~PresidentialPardonForm() {}
 
 void	PresidentialPardonForm::executeAction() const
 {
-		std::cout << _target << " has been pardoned by Zaphod Beeblebrox." << std::endl;
+		std::cout << _target << " has been pardoned by Zaphod Beeblebrox."
+			<< std::endl;
 }

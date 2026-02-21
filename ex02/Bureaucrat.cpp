@@ -6,7 +6,7 @@
 /*   By: xlebecq <xlebecq@student.42.fr>            +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/02/14 22:45:31 by xlebecq           #+#    #+#             */
-/*   Updated: 2026/02/20 23:13:26 by xlebecq          ###   ########.fr       */
+/*   Updated: 2026/02/21 11:52:37 by xlebecq          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -90,17 +90,17 @@ void	Bureaucrat::executeForm(AForm const &form) const
 	catch (const std::exception &e)
 	{
 		std::cout << _name << " couldn't execute " << form.getName()
-			<< " because " << e.what() << std::endl;
+			<< " because " << e.what() << "." << std::endl;
 	}
 }
 const char	*Bureaucrat::GradeTooLowException::what() const throw()
 {
-	return ("Grade too low.");
+	return ("Grade too low");
 }
 
 const char 	*Bureaucrat::GradeTooHighException::what() const throw()
 {
-	return ("Grade too high.");
+	return ("Grade too high");
 }
 
 std::ostream&	operator<<(std::ostream &os, const Bureaucrat &b)

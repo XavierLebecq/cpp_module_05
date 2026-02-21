@@ -6,7 +6,7 @@
 /*   By: xlebecq <xlebecq@student.42.fr>            +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/02/14 22:42:08 by xlebecq           #+#    #+#             */
-/*   Updated: 2026/02/19 12:47:30 by xlebecq          ###   ########.fr       */
+/*   Updated: 2026/02/21 12:44:36 by xlebecq          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -22,7 +22,7 @@ int	main()
 	Intern intern;
 	Bureaucrat alberto("Alberto", 1);
  
-	AForm*	form = intern.makeForm("shrubbery creation", "lemontree");
+	AForm*	form = intern.makeForm("shrubbery creation", "Lemontree");
 	if (form)
 	{
 		alberto.signForm(*form);

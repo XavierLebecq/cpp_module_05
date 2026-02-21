@@ -6,13 +6,12 @@
 /*   By: xlebecq <xlebecq@student.42.fr>            +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/02/15 21:03:10 by xlebecq           #+#    #+#             */
-/*   Updated: 2026/02/21 00:02:05 by xlebecq          ###   ########.fr       */
+/*   Updated: 2026/02/21 11:39:06 by xlebecq          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
 #include "AForm.hpp"
 #include "Bureaucrat.hpp"
-#include <iostream>
 
 AForm::AForm()
 	: _name("Default"), _isSigned(false), _signGrade(150), _execGrade(150) {}
@@ -62,22 +61,22 @@ int	AForm::getExecGrade() const
 
 const char	*AForm::GradeTooLowException::what() const throw()
 {
-	return "Grade too low.";
+	return "Grade too low";
 }
 
 const char	*AForm::GradeTooHighException::what() const throw()
 {
-	return "Grade too high.";
+	return "Grade too high";
 }
 
 const char *AForm::AlreadySignedException::what() const throw()
 {
-	return "form is already signed.";
+	return "form is already signed";
 }
 
 const char	*AForm::NotSignedException::what() const throw()
 {
-	return "Form is not signed.";
+	return "Form is not signed";
 }
 
 void	AForm::beSigned(Bureaucrat const &b)
