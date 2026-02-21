@@ -6,7 +6,7 @@
 /*   By: xlebecq <xlebecq@student.42.fr>            +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/02/16 21:09:28 by xlebecq           #+#    #+#             */
-/*   Updated: 2026/02/21 12:27:22 by xlebecq          ###   ########.fr       */
+/*   Updated: 2026/02/21 14:24:52 by xlebecq          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -37,10 +37,6 @@ ShrubberyCreationForm&	ShrubberyCreationForm::operator=
 
 ShrubberyCreationForm::~ShrubberyCreationForm() {}
 
-const char *ShrubberyCreationForm::ofstreamErrorException::what() const throw()
-{
-	return "Error: ofstream couldn't open output file.";
-}
 
 void	ShrubberyCreationForm::executeAction() const
 {
@@ -53,11 +49,16 @@ void	ShrubberyCreationForm::executeAction() const
 	"     *****\n"
 	"    *******\n"
     "   *********\n"
-	"   *********\n"
-	"    *******\n"
-	"     *****\n"
-	"      |||\n"
-	"      |||\n"
-	"      / \\\n"
-	"      ---\n";
+	"   *********           *\n"
+	"    *******           ***\n"
+	"     *****           *****\n"
+	"      |||             ***\n"
+	"      |||              |\n"
+	"      / \\             / \\\n"
+	"      ---             ---\n";
+}
+
+const char *ShrubberyCreationForm::ofstreamErrorException::what() const throw()
+{
+	return "Error: ofstream couldn't open output file.";
 }

@@ -6,7 +6,7 @@
 /*   By: xlebecq <xlebecq@student.42.fr>            +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/02/16 21:09:28 by xlebecq           #+#    #+#             */
-/*   Updated: 2026/02/20 23:55:41 by xlebecq          ###   ########.fr       */
+/*   Updated: 2026/02/21 14:23:48 by xlebecq          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -48,13 +48,13 @@ void	ShrubberyCreationForm::executeAction() const
 	"     *****\n"
 	"    *******\n"
     "   *********\n"
-	"   *********\n"
-	"    *******\n"
-	"     *****\n"
-	"      |||\n"
-	"      |||\n"
-	"      / \\\n"
-	"      ---\n";
+	"   *********           *\n"
+	"    *******           ***\n"
+	"     *****           *****\n"
+	"      |||             ***\n"
+	"      |||              |\n"
+	"      / \\             / \\\n"
+	"      ---             ---\n";
 }
 
 const char *ShrubberyCreationForm::ofstreamErrorException::what() const throw()
